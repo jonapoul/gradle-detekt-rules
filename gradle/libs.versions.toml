@@ -1,5 +1,5 @@
 [versions]
-detekt = "2.0.0-alpha.6"
+detekt = "2.0.0-alpha.8"
 
 [libraries]
 assertk = { module = "com.willowtreeapps.assertk:assertk", version = "0.28.1" }
@@ -14,5 +14,5 @@ ktfmt = { module = "com.facebook:ktfmt", version = "0.64" } # only used in ktfmt
 buildConfig = { id = "com.github.gmazzo.buildconfig", version = "6.1.2" }
 detekt = { id = "dev.detekt", version.ref = "detekt" }
 dokka = { id = "org.jetbrains.dokka", version = "2.3.1" }
-kotlin = { id = "org.jetbrains.kotlin.jvm", version = "2.4.10" }
+kotlin = { id = "org.jetbrains.kotlin.jvm", version = "2.5.0" }
 publish = { id = "com.vanniktech.maven.publish", version = "0.37.0" }

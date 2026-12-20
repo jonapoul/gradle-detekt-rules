@@ -9,10 +9,11 @@ import dev.jonpoulton.detekt.gradle.rules.LazyCollectionOperators.Companion.EAGE
 import dev.jonpoulton.detekt.gradle.rules.LazyCollectionOperators.Companion.EAGER_STDLIB_OPERATORS
 import dev.jonpoulton.detekt.gradle.rules.LazyCollectionOperators.Companion.LAZY_METHODS
 import org.jetbrains.kotlin.analysis.api.KaSession
-import org.jetbrains.kotlin.analysis.api.analyze
+import org.jetbrains.kotlin.analysis.api.components.resolveToCall
 import org.jetbrains.kotlin.analysis.api.resolution.KaFunctionCall
 import org.jetbrains.kotlin.analysis.api.resolution.singleFunctionCallOrNull
 import org.jetbrains.kotlin.analysis.api.resolution.symbol
+import org.jetbrains.kotlin.analysis.api.session.analyze
 import org.jetbrains.kotlin.analysis.api.types.KaType
 import org.jetbrains.kotlin.name.FqName
 import org.jetbrains.kotlin.psi.KtCallExpression
