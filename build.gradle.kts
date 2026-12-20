@@ -22,7 +22,6 @@ plugins {
 
 dependencies {
   compileOnly(libs.detekt.api)
-  testImplementation(kotlin("compiler"))
   testImplementation(kotlin("test"))
   testImplementation(libs.assertk)
   testImplementation(libs.detekt.api)

@@ -12,9 +12,11 @@ naming:
   FunctionNameMaxLength:
     excludes: [ '**/test/**' ]
 
-style:
+standard-library:
   MultilineRawStringIndentation:
     active: false # clashes with ktfmt
+
+style:
   RedundantVisibilityModifier:
     active: false
   ReturnCount:
