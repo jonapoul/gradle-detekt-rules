@@ -116,7 +116,7 @@ jobs:
           ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.SONATYPE_PASSWORD }}
           ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.GPG_IN_MEMORY_KEY }}
           ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.GPG_KEY_PASSWORD }}
-        run: ./gradlew publishToMavenCentral
+        run: ./gradlew publishToMavenCentral -x dokkaGeneratePublicationHtml
 
   publish-release:
     runs-on: ubuntu-latest
@@ -148,10 +148,11 @@ jobs:
           ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.SONATYPE_PASSWORD }}
           ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.GPG_IN_MEMORY_KEY }}
           ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.GPG_KEY_PASSWORD }}
-        run: ./gradlew publishToMavenCentral
+        run: ./gradlew publishToMavenCentral -x dokkaGeneratePublicationHtml
 
       - name: Create release
         uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1.21.0
         with:
+          # release-notes.yml replaces these with Claude's notes afterwards
           generateReleaseNotes: true
           name: v${{ needs.check-version.outputs.version }}
