@@ -31,14 +31,14 @@ dependencies {
   testImplementation(libs.jetbrains.annotations)
 }
 
-val javaVersion: Provider<String> =
-  providers.fileContents(layout.projectDirectory.file(".java-version")).asText.map { it.trim() }
+// Matches detekt's own bytecode target
+val bytecodeTarget = "17"
 
 val compileTasks = tasks.withType(KotlinCompile::class)
 
 compileTasks.configureEach {
   compilerOptions {
-    jvmTarget = javaVersion.map(JvmTarget::fromTarget)
+    jvmTarget = JvmTarget.fromTarget(bytecodeTarget)
     freeCompilerArgs.addAll("-Xsam-conversions=class", "-Xcontext-sensitive-resolution")
   }
 }
@@ -53,7 +53,7 @@ kotlin {
 }
 
 java {
-  val version = JavaVersion.toVersion(javaVersion.get())
+  val version = JavaVersion.toVersion(bytecodeTarget)
   sourceCompatibility = version
   targetCompatibility = version
 }
