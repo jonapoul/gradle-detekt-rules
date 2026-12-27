@@ -84,5 +84,5 @@ jobs:
         if: ${{ !cancelled() }}
         run: ./gradlew publishToMavenLocal -PRELEASE_SIGNING_ENABLED=false
 
-      - uses: gmazzo/publish-report-annotations@919085297c42529c75cc7f7795b8325b795de061 # v1.23.0
+      - uses: gmazzo/publish-report-annotations@939927610da59696555818f0c7280ff20ebeca71 # v1.23.2
         if: ${{ !cancelled() }}
